@@ -6,7 +6,11 @@
   const say = (msg, ok = true) => { hint.textContent = msg; hint.classList.toggle('is-ok', ok); };
   const text = async (url) => (await fetch(url, { cache: 'no-cache' })).text();
 
-  document.getElementById('pick').addEventListener('change', (e) => { location.href = `${e.target.value}.html`; });
+  document.getElementById('pick').addEventListener('change', (e) => {
+    // 只接受 YYYY-MM-DD，避免把任意字串（如 javascript:）當成網址
+    const v = e.target.value;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) location.href = new URL(`${v}.html`, location.href).href;
+  });
 
   // 複製成「格式化內容」：貼到 Gmail／Outlook／電子報編輯器會保留排版
   document.getElementById('copyRich').addEventListener('click', async () => {
