@@ -65,7 +65,7 @@ jobs:
         continue-on-error: true
         run: python3 scripts/fetch_news.py
       - name: Restore translation cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: cache
           key: unwind-zh-${{ github.run_id }}
